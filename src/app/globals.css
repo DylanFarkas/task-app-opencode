@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------
+   Tokens — luz
+   ------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --bg: oklch(0.972 0.004 255);
+  --surface: oklch(0.996 0.002 255);
+  --surface-2: oklch(0.958 0.006 255);
+  --surface-3: oklch(0.932 0.008 255);
+
+  --text: oklch(0.235 0.02 265);
+  --muted: oklch(0.53 0.015 265);
+  --faint: oklch(0.66 0.012 265);
+
+  --border: oklch(0.902 0.008 265);
+  --border-strong: oklch(0.84 0.012 265);
+
+  --accent: oklch(0.56 0.19 258);
+  --accent-hover: oklch(0.51 0.19 258);
+  --accent-soft: oklch(0.94 0.035 258);
+  --on-accent: oklch(0.995 0 0);
+
+  --danger: oklch(0.58 0.21 27);
+  --danger-soft: oklch(0.95 0.03 27);
+  --warning: oklch(0.66 0.16 65);
+  --warning-soft: oklch(0.96 0.05 80);
+  --success: oklch(0.59 0.14 155);
+  --success-soft: oklch(0.95 0.035 155);
+
+  --shadow-soft: 0 1px 2px rgb(18 22 33 / 0.04), 0 8px 24px -12px rgb(18 22 33 / 0.16);
+  --shadow-lifted: 0 2px 4px rgb(18 22 33 / 0.06), 0 24px 48px -18px rgb(18 22 33 / 0.28);
+}
+
+/* ------------------------------------------------------------
+   Tokens — oscuro
+   ------------------------------------------------------------ */
+.dark {
+  color-scheme: dark;
+
+  --bg: oklch(0.168 0.008 265);
+  --surface: oklch(0.207 0.01 265);
+  --surface-2: oklch(0.247 0.012 265);
+  --surface-3: oklch(0.29 0.014 265);
+
+  --text: oklch(0.962 0.004 265);
+  --muted: oklch(0.705 0.012 265);
+  --faint: oklch(0.56 0.012 265);
+
+  --border: oklch(0.305 0.012 265);
+  --border-strong: oklch(0.38 0.015 265);
+
+  --accent: oklch(0.69 0.16 255);
+  --accent-hover: oklch(0.75 0.15 255);
+  --accent-soft: oklch(0.31 0.06 258);
+  --on-accent: oklch(0.16 0.01 265);
+
+  --danger: oklch(0.68 0.19 25);
+  --danger-soft: oklch(0.3 0.06 25);
+  --warning: oklch(0.79 0.14 80);
+  --warning-soft: oklch(0.32 0.05 80);
+  --success: oklch(0.72 0.13 155);
+  --success-soft: oklch(0.3 0.05 155);
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.24), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-lifted: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 56px -20px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-card: 14px;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lifted: var(--shadow-lifted);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(
+      --font-sans,
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif
+    );
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 25%, transparent);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .glass {
+    background: color-mix(in oklab, var(--surface) 74%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  .glass-strong {
+    background: color-mix(in oklab, var(--surface) 90%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  .hairline {
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+  }
+
+  .hairline-light {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .drag-ghost {
+    cursor: grabbing;
+  }
+}
+
+/* Materiales del diálogo nativo */
+dialog::backdrop {
+  background: rgb(8 10 16 / 0.32);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: backdrop-in 180ms ease-out;
+}
+
+dialog.sheet-dialog {
+  margin: 0 0 0 auto;
+  width: min(580px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.sheet-dialog::backdrop {
+  background: rgb(8 10 16 / 0.38);
+}
+
+.sheet-panel {
+  height: 100%;
+  animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  dialog.sheet-dialog {
+    margin: auto 0 0;
+    width: 100vw;
+    height: min(92dvh, 860px);
+  }
+
+  .sheet-panel {
+    animation-name: sheet-up;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    transform: scale(0.97) translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.dialog-panel {
+  animation: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Accesibilidad: movimiento, transparencia y contraste */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(8 10 16 / 0.6);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-strong {
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+}
